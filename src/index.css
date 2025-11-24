@@ -1,0 +1,60 @@
+:root {
+  --rc-blue: #003366;
+  --rc-light-blue: #0055A4;
+  --rc-gold: #C69214;
+  --rc-white: #FFFFFF;
+  --rc-text: #1a1a1a;
+  --rc-bg: #f0f4f8;
+
+  --status-installed: #10B981;
+  --status-in-process: #F59E0B;
+  --status-pending: #EF4444;
+
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #000;
+  /* Space background for globe */
+  color: var(--rc-white);
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rc-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b58512;
+}
+
+/* Dropdown Options */
+select option {
+  background-color: var(--rc-blue);
+  color: var(--rc-white);
+}
