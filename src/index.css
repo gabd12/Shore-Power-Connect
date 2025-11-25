@@ -58,3 +58,39 @@ select option {
   background-color: var(--rc-blue);
   color: var(--rc-white);
 }
+
+/* Responsive Panels */
+.glass-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .glass-panel {
+    width: 50% !important;
+    max-width: 600px !important;
+  }
+
+  .glass-panel-full {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Comparison Panel Layout */
+.comparison-layout {
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .comparison-layout {
+    flex-direction: row;
+  }
+}
+
+/* Hide controls on mobile when panel is open - handled via JS or z-index */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+}

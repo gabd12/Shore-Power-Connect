@@ -2,12 +2,12 @@ import React, { useMemo } from 'react';
 import { Search, Filter } from 'lucide-react';
 import { shipClasses, ports } from '../data/mockData';
 
-const Controls = ({ searchTerm, setSearchTerm, filters, setFilters }) => {
+const Controls = ({ searchTerm, setSearchTerm, filters, setFilters, className }) => {
     const uniqueCountries = useMemo(() => [...new Set(ports.map(p => p.country))].sort(), []);
     const uniqueCities = useMemo(() => [...new Set(ports.map(p => p.city))].sort(), []);
 
     return (
-        <div style={{
+        <div className={className} style={{
             position: 'absolute',
             top: '2rem',
             left: '2rem',

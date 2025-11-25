@@ -27,13 +27,12 @@ const Sidebar = ({ port, onClose }) => {
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                        className="glass-panel"
                         style={{
                             position: 'absolute',
                             top: 0,
                             right: 0,
                             height: '100%',
-                            width: '50%',
-                            maxWidth: '600px',
                             background: 'rgba(0, 20, 40, 0.85)',
                             backdropFilter: 'blur(12px)',
                             borderLeft: '1px solid var(--glass-border)',

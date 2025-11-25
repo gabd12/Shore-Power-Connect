@@ -52,6 +52,7 @@ function App() {
                 setSearchTerm={setSearchTerm}
                 filters={filters}
                 setFilters={setFilters}
+                className={selectedPort ? "mobile-hidden" : ""}
             />
 
             <PortList
@@ -60,6 +61,7 @@ function App() {
                     setSelectedPort(port);
                     // Optional: You might want to trigger the globe zoom here too if not handled by GlobeViz prop updates
                 }}
+                className={selectedPort ? "mobile-hidden" : ""}
             />
 
             <Sidebar

@@ -40,13 +40,12 @@ const PortComparisonPanel = ({ currentPort, onClose }) => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            className={comparisonPort ? "glass-panel-full" : "glass-panel"}
             style={{
                 position: 'absolute',
                 top: 0,
                 right: 0,
                 height: '100%',
-                width: comparisonPort ? '100%' : '50%', // Expand to full width for comparison
-                maxWidth: comparisonPort ? '100%' : '600px',
                 background: 'rgba(0, 20, 40, 0.95)',
                 backdropFilter: 'blur(16px)',
                 borderLeft: '1px solid var(--glass-border)',
@@ -135,7 +134,8 @@ const PortComparisonPanel = ({ currentPort, onClose }) => {
                     </>
                 ) : (
                     // COMPARISON MODE
-                    <div style={{ display: 'flex', height: '100%', gap: '2rem', position: 'relative' }}>
+                    // COMPARISON MODE
+                    <div className="comparison-layout" style={{ display: 'flex', height: '100%', gap: '2rem', position: 'relative' }}>
 
                         {/* Left: Current Port */}
                         <div style={{ flex: 1, paddingRight: '1rem' }}>

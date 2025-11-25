@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Globe from 'react-globe.gl';
 import * as THREE from 'three';
 import { ports } from '../data/mockData';
+import earthNightImg from '../assets/textures/earth_black_marble_2016_3km.jpg';
+import starsImg from '../assets/textures/stars_milky_way_8k.jpg';
 
 const GlobeViz = ({ onPortClick, filteredPorts, selectedPort }) => {
   const globeEl = useRef();
@@ -66,8 +68,35 @@ const GlobeViz = ({ onPortClick, filteredPorts, selectedPort }) => {
       ref={globeEl}
       width={dimensions.width}
       height={dimensions.height}
-      globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-      backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
+      globeImageUrl={earthNightImg}
+      backgroundImageUrl={starsImg}
+      rendererConfig={{ antialias: true, alpha: true }}
+      atmosphereColor="#3a228a"
+      atmosphereAltitude={0.15}
+      onGlobeReady={() => {
+        if (globeEl.current) {
+          const renderer = globeEl.current.renderer();
+          renderer.setPixelRatio(window.devicePixelRatio);
+
+          // Custom Lighting for Black Marble Texture
+          const scene = globeEl.current.scene();
+
+          // 1. Ambient Light: Moderate, to ensure the texture's own details are visible
+          // The texture itself is dark (night), so we don't want to crush it further.
+          const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+          scene.add(ambientLight);
+
+          // 2. Directional Light: Adds depth and spherical shading
+          const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+          dirLight.position.set(1, 0.5, 1);
+          scene.add(dirLight);
+
+          // 3. Point Light (Blueish): Subtle rim/fill light
+          const pointLight = new THREE.PointLight(0x4455ff, 0.5);
+          pointLight.position.set(-10, 10, -10);
+          scene.add(pointLight);
+        }
+      }}
 
       // Custom 3D shapes (Lines + Selection Ring)
       objectsData={globeObjects}
@@ -78,8 +107,8 @@ const GlobeViz = ({ onPortClick, filteredPorts, selectedPort }) => {
         const group = new THREE.Group();
 
         // 1. The Line (Cylinder)
-        // Radius: 0.3 (twice as thick), Height: 30, Segments: 8
-        const geometry = new THREE.CylinderGeometry(0.3, 0.3, 30, 8);
+        // Radius: 0.3 (twice as thick), Height: 30, Segments: 32 (smoother)
+        const geometry = new THREE.CylinderGeometry(0.3, 0.3, 30, 32);
         geometry.rotateX(Math.PI / 2);
         geometry.translate(0, 0, 15); // Shift up along Z (normal) by half height (30/2)
 
@@ -93,7 +122,7 @@ const GlobeViz = ({ onPortClick, filteredPorts, selectedPort }) => {
 
         // 2. Selection Outline (Static Ring)
         if (selectedPort && d.id === selectedPort.id) {
-          const ringGeo = new THREE.RingGeometry(0.8, 1.2, 32);
+          const ringGeo = new THREE.RingGeometry(0.8, 1.2, 64); // Smoother ring
           const ringMat = new THREE.MeshBasicMaterial({
             color: '#3b82f6',
             side: THREE.DoubleSide,

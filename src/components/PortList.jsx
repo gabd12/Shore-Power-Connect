@@ -2,11 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Zap } from 'lucide-react';
 
-const PortList = ({ ports, onPortClick }) => {
+const PortList = ({ ports, onPortClick, className }) => {
     if (!ports || ports.length === 0) return null;
 
     return (
-        <div style={{
+        <div className={className} style={{
             position: 'absolute',
             bottom: '2rem',
             left: '50%',
